@@ -311,7 +311,7 @@ The final MERKLE3 ZONEMD SHA384 digest for this zone is:
    The security model here assumes an attacker who is in general not able to
    find collisions for the underlying hash algorithm as such (for a given
    input and SHA384/512 hash, find a different input with the same hash),
-   but they want to exploit weaknesses int the above defined Merkle Tree
+   but they want to exploit weaknesses in the above defined Merkle Tree
    structure to find a collision in the overall Incremental ZONEMD
    computation (for a given zone contents and its ZONEMD, find a different
    zone contents with the same ZONEMD).
@@ -348,7 +348,7 @@ The final MERKLE3 ZONEMD SHA384 digest for this zone is:
 
    According to Performance Considerations above, computing the Incremental
    ZONEMD hash (when generating or validating the ZONEMD) significantly
-   impacts resources of each involved authoritative DS server.
+   impacts resources of each involved authoritative DNS server.
 
    The memory consumption of the underlying Merkle tree structure is always
    linear to the number of RRsets in zone. Therefore, the server operator might
@@ -433,7 +433,7 @@ The final MERKLE3 ZONEMD SHA384 digest for this zone is:
    * 256-ary static tree, depth 3
    * 256-ary static tree, depth 4
 
-   The single-threaded comptuation times of building the whole tree (non-incremental
+   The single-threaded computation times of building the whole tree (non-incremental
    update) of 8-million RR `se.` zone were in seconds, respectively:
 
    Binary radix: 9.11, 256-ary Radix: 7.98, 256-ary Static2: 11.43, Static3: 8.03 Static4: 11.11
