@@ -502,13 +502,10 @@ example.      86400   IN  SOA     ns1 admin 2018031900 (
                                   1800 900 604800 86400 )
               86400   IN  NS      ns1
               86400   IN  NS      ns2
-              86400   IN  ZONEMD  2018031900 1 1 (
-                                  c68090d90a7aed71
-                                  6bc459f9340e3d7c
-                                  1370d4d24b7e2fc3
-                                  a1ddc0b9a87153b9
-                                  a9713b3c9ae5cc27
-                                  777f98b8e730044c )
+              86400   IN  ZONEMD  2018031900 241 1 (
+                                  129013a9a9648b1579b790e3d2fcdb79
+                                  90fe3d96d5ffa8f9acace4658491f2e2
+                                  9d95d1e90ee23605021f842f88e2484d )
 ns1           3600    IN  A       203.0.113.63
 ns2           3600    IN  AAAA    2001:db8::63
 ```
@@ -522,13 +519,10 @@ example.      86400  IN  SOA     ns1 admin 2018031900 (
                                  1800 900 604800 86400 )
               86400  IN  NS      ns1
               86400  IN  NS      ns2
-              86400  IN  ZONEMD  2018031900 1 1 (
-                                 a3b69bad980a3504
-                                 e1cffcb0fd6397f9
-                                 3848071c93151f55
-                                 2ae2f6b1711d4bd2
-                                 d8b39808226d7b9d
-                                 b71e34b72077f8fe )
+              86400  IN  ZONEMD  2018031900 241 1 (
+                                 e73917cb03b308b0ae9e679efe6c56b4
+                                 5ebaf6576a664c61252a4c30092c5036
+                                 c531c66479a17e2f5a3139a2e9d2018c )
 ns1           3600   IN  A       203.0.113.63
 NS2           3600   IN  AAAA    2001:db8::63
 occluded.sub  7200   IN  TXT     "I'm occluded but must be digested"
@@ -546,12 +540,9 @@ sortme        3600   IN  AAAA    2001:db8::4:63
 sortme        3600   IN  AAAA    2001:db8::1:65
 sortme        3600   IN  AAAA    2001:db8::2:64
 non-apex      900    IN  ZONEMD  2018031900 1 1 (
-                                 616c6c6f77656420
-                                 6275742069676e6f
-                                 7265642e20616c6c
-                                 6f77656420627574
-                                 2069676e6f726564
-                                 2e20616c6c6f7765 )
+                                 616c6c6f776564206275742069676e6f
+                                 7265642e20616c6c6f77656420627574
+                                 2069676e6f7265642e20616c6c6f7765 )
 ```
 
 ## EXAMPLE Zone with multiple digests
@@ -567,28 +558,21 @@ example.      86400  IN  SOA     ns1 admin 2018031900 (
                                  1800 900 604800 86400 )
 example.      86400  IN  NS      ns1.example.
 example.      86400  IN  NS      ns2.example.
-example.      86400  IN  ZONEMD  2018031900 1 1 (
-                                 62e6cf51b02e54b9
-                                 b5f967d547ce4313
-                                 6792901f9f88e637
-                                 493daaf401c92c27
-                                 9dd10f0edb1c56f8
-                                 080211f8480ee306 )
-example.      86400  IN  ZONEMD  2018031900 1 2 (
-                                 08cfa1115c7b948c
-                                 4163a901270395ea
-                                 226a930cd2cbcf2f
-                                 a9a5e6eb85f37c8a
-                                 4e114d884e66f176
-                                 eab121cb02db7d65
-                                 2e0cc4827e7a3204
-                                 f166b47e5613fd27 )
-example.      86400  IN  ZONEMD  2018031900 1 240 (
-                                 e2d523f654b9422a
-                                 96c5a8f44607bbee )
 example.      86400  IN  ZONEMD  2018031900 241 1 (
-                                 e1846540e33a9e41
-                                 89792d18d5d131f6
+                                 075e73d1b70b3732198c96a65b0e5213
+                                 8bbfbb46427bd2f6c2163c59b5882c04
+                                 ff92eb84722eff793191107e57a6ccd5 )
+example.      86400  IN  ZONEMD  2018031900 241 2 (
+                                 08cfa1115c7b948c4163a901270395ea
+                                 226a930cd2cbcf2fa9a5e6eb85f37c8a
+                                 4e114d884e66f176eab121cb02db7d65
+                                 2e0cc4827e7a3204f166b47e5613fd27 )
+example.      86400  IN  ZONEMD  2018031900 1 240 (
+                                 08b29c8cfc465d37f19e014530e66e5f
+                                 967f27e3003b6886dd6f78fe7cb9f865
+                                 fe4687836a6c885657dfd00921514b03 )
+example.      86400  IN  ZONEMD  2018031900 240 1 (
+                                 e1846540e33a9e4189792d18d5d131f6
                                  05fc283e )
 ns1.example.  3600   IN  A       203.0.113.63
 ns2.example.  86400  IN  TXT     "This example has multiple digests"
@@ -660,9 +644,9 @@ uri.arpa.       3600    IN      RRSIG   DNSKEY 8 2 3600 (
     gVyKQ+/ARbIqGG3pegdEOvV49wTPWEiyY65P2urqhvnRg5ok/jzwAdMx4X
     Gshiib7Ojq0sRVl2ZIzj4rFgY/qsSO8SEXEhMo2VuSkoJNiofVzYoqpxEe
     GnANkIT7Tx2xJL1BWyJxyc7E8Wr2QSgCcc+rYL6IkHDtJGHy7TaQ== )
-uri.arpa.       3600    IN      ZONEMD  2018100702 1 1 (
-    0dbc3c4dbfd75777c12ca19c337854b1577799901307c482e9d91d5d15
-    cd934d16319d98e30c4201cf25a1d5a0254960 )
+uri.arpa.       3600    IN      ZONEMD  2018100702 241 1 (
+    068bbc99506310a0c302f85625f70f7a297fb6642f27c0f9
+    e1261fb43ada6b2b1b350d54d4561707fac53a087c514432 )
 uri.arpa.       3600    IN      RRSIG   ZONEMD 8 2 3600 (
     20210217232440 20210120232440 37444 uri.arpa.
     QDo4XZcL3HMyn8aAHyCUsu/Tqj4Gkth8xY1EqByOb8XOTwVtA4ZNQORE1s
@@ -734,11 +718,11 @@ urn.uri.arpa.   3600    IN      RRSIG   NSEC 8 3 3600 (
 
 ## The ROOT-SERVERS.NET Zone
 
-The ROOT-SERVERS.NET zone retrieved 2018-10-21.
+The ROOT-SERVERS.NET zone retrieved 2026-12-05.
 
 ```
 root-servers.net.     3600000 IN  SOA     a.root-servers.net. (
-    nstld.verisign-grs.com. 2018091100 14400 7200 1209600 3600000 )
+    nstld.verisign-grs.com. 2026111200 14400 7200 1209600 3600000 )
 root-servers.net.     3600000 IN  NS      a.root-servers.net.
 root-servers.net.     3600000 IN  NS      b.root-servers.net.
 root-servers.net.     3600000 IN  NS      c.root-servers.net.
@@ -754,9 +738,8 @@ root-servers.net.     3600000 IN  NS      l.root-servers.net.
 root-servers.net.     3600000 IN  NS      m.root-servers.net.
 a.root-servers.net.   3600000 IN  AAAA    2001:503:ba3e::2:30
 a.root-servers.net.   3600000 IN  A       198.41.0.4
-b.root-servers.net.   3600000 IN  MX      20 mail.isi.edu.
-b.root-servers.net.   3600000 IN  AAAA    2001:500:200::b
-b.root-servers.net.   3600000 IN  A       199.9.14.201
+b.root-servers.net.   3600000 IN  AAAA    2801:1b8:10::b
+b.root-servers.net.   3600000 IN  A       170.247.170.2
 c.root-servers.net.   3600000 IN  AAAA    2001:500:2::c
 c.root-servers.net.   3600000 IN  A       192.33.4.12
 d.root-servers.net.   3600000 IN  AAAA    2001:500:2d::d
@@ -781,10 +764,10 @@ l.root-servers.net.   3600000 IN  A       199.7.83.42
 m.root-servers.net.   3600000 IN  AAAA    2001:dc3::35
 m.root-servers.net.   3600000 IN  A       202.12.27.33
 root-servers.net.     3600000 IN  SOA     a.root-servers.net. (
-    nstld.verisign-grs.com. 2018091100 14400 7200 1209600 3600000 )
-root-servers.net.     3600000 IN  ZONEMD  2018091100 1 1 (
-    f1ca0ccd91bd5573d9f431c00ee0101b2545c97602be0a97
-    8a3b11dbfc1c776d5b3e86ae3d973d6b5349ba7f04340f79 )
+    nstld.verisign-grs.com. 2026111200 14400 7200 1209600 3600000 )
+root-servers.net.     3600000 IN  ZONEMD  2026111200 241 1 (
+    9de8d5020a07d93a192a880f0c9154563f7b16c58d69381c
+    feed3e11efb8d4580a4884ebfa811ad3c8a4f365c8d42036 )
 ```
 
 {numbered="false"}
