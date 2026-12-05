@@ -111,18 +111,20 @@ coding = "utf-8"
    level-2 (up to 65,536 nodes),
    and level-3 (individual RRsets).
    The first three levels (0, 1, and 2) are _inner nodes_.
-   Nodes in levels 0 and 1 have up to 256 children each.
-   Children are identified by an unsigned 8-bit index from 0 to 255.
+   Nodes in levels 0 and 1 have up to 256 children each,
+   which are identified by an unsigned 8-bit index from 0 to 255.
+   Nodes in level-2 have a variable number of level-3 children, which are the leaf nodes of the tree.
 
    Every RRset is individually hashed, using the selected ZONEMD hash algorithm.
    The records in the RRset are sorted in DNSSEC canonical order, serialized in the DNSSEC canonical form, concatenated together, and hashed once.
-   Each RRset is assigned to a level-2 node in the tree, based on the first two bytes of its hash.
+   The resulting hash value becomes a leaf node.
+   Each leaf node is placed below a level-2 node in the tree, based on the first two bytes of its hash.
    The first byte selects a node in level-1 and the second selects a node in level-2.
 
    Note: in the incredibly unlikely case that two RRsets have the same hash at level-3 of the tree, they should not be deduplicated: both hashes should be inserted in the tree.
 
-   Within each level-2 node, RRsets are sorted lexicographically by their hashes.
-   These hashes are concatenated and hashed, using the same hash algorithm, to produce the hash of the level-2 node.
+   Beneath each level-2 node, leaf nodes are sorted lexicographically by their values.
+   All leaf node values are concatenated and hashed, using the same hash algorithm, to produce the hash of the level-2 node.
    Level-2 nodes that have no children are not hashed at all.
 
    Then, the hashes of the level-1 nodes are computed.
@@ -245,19 +247,22 @@ DF5F6CBD183FE8F5 EB218E5139EC7755
    tree has its own hash value, which is calculated from the elements
    directly beneath it.
 
-   A leaf node's hash value is directly the RRset hash value and corresponds
-   to the leaf position in the tree.
+   A leaf node's value is directly computed by hashing an RRset
+   in DNSSEC canonical order and wire format.
+   The resulting hash value also determines the leaf node's position in the tree.
 
-   A branch node (including root) hash value is calculated by concatenating
-   all of its child node hash values, sorted numerically, as input to the zone
-   digest hash function. Note that for branch nodes, their assigned hash value
-   may (in fact, usually will) not correspond to its position in the tree
+   An inner node (including root) hash value is calculated by concatenating
+   all of its child node hash values as input to the zone digest hash function.
+   For root and level-1, child hash values are sorted in branch order.
+   For level-2, child node hash values are sorted lexicographically.
+   Note that for branch nodes, their assigned hash value
+   may (in fact, usually will) be unrelated to its position in the tree
    (and the common prefix of leaves' hash values).
 
    The root node hash value becomes the zone digest, placed in the
    RDATA of the apex ZONEMD RR.
 
-   Upon a change to a leaf node, the inner node hash values
+   Upon addition or removal of a leaf node, the inner node hash values
    are recalculated from the bottom up, until reaching the root node.
 
 ## Adding an RRset
@@ -273,7 +278,7 @@ DF5F6CBD183FE8F5 EB218E5139EC7755
    To remove an RRset from the MERKLE3 data structure, its
    location is determined as described above.  If the RRset was previously
    placed in the data structure, its full hash value should have
-   the corresponding leaf node, from which it is then removed.
+   the corresponding leaf node, which is then removed.
    Any branch nodes becoming empty are removed as well.
 
 ## Updating an RRset
