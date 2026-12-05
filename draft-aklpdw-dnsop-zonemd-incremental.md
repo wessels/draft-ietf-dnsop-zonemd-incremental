@@ -141,8 +141,9 @@ coding = "utf-8"
 example.com.  300  IN  SOA   mname.example.com. rname.example.com. (
                              1 3600 7200 43200 300 )
 example.com.   60  IN  NS    ns1.foo.example.
-example.com.  300  IN  AAAA  2606:4700:10::ac42:93f3
-example.com.  300  IN  AAAA  2606:4700:10::6814:179a
+example.com.  300  IN  AAAA  2606:4700:10::8c1a:42e6
+example.com.  300  IN  AAAA  2606:4700:10::692e:590a
+example.com.  300  IN  A     192.168.16.185
 ~~~
 
    The NS RRset is serialized as the following bytes, in hexadecimal:
@@ -186,27 +187,46 @@ CA9D6D00670FF32A 873B8AD03721A181
 
 ~~~
 07 6578616D706C65 03 636F6D 00 001C 0001 0000012C 0010 2606 4700 0010
-0000 0000 0000 6814 179A
+0000 0000 0000 692E 590A
 07 6578616D706C65 03 636F6D 00 001C 0001 0000012C 0010 2606 4700 0010
-0000 0000 0000 AC42 93F3
+0000 0000 0000 8C1A 42E6
 ~~~
 
    The AAAA RRset has a SHA-384 hash value of:
 
 ~~~
-9CDD7D2DB2C820F5 4DF2F64690A68665 D3459BEACC09F216 57D01848B2D195A9
-5C0E24C3E7458B95 B03EFBDC8B252DEF
+E93CEF91A54BF253 9474B9E413E6C239 3C147A903AA96BD8 FCBB3589C54BFB36
+2C7E8AEC0D287694 6F56EBE5ECB13AE7
 ~~~
 
    This RRset is positioned under the root
-   node, under its (level-1) child node at index 156 (0x9C), under its (level-2)
-   child node at index 221 (0xDD).
+   node, under its (level-1) child node at index 233 (0xE9), under its (level-2)
+   child node at index 60 (0x3C).
+
+   The record in the A RRset is serialized as the following bytes, in hexadecimal:
+
+~~~
+07 6578616D706C65 03 636F6D 00 0001 0001 0000012C 0004 C0A810B9
+~~~
+
+   The A RRset has a SHA-384 hash value of:
+
+~~~
+E93CA7F4B52686F7 6306F1F828D4DECF CD294ADE44A83F46 FAF81AD180F983E8
+C5EB6FCD1F60F71D 4E3A42E9CC53B294
+~~~
+
+   This RRset is also positioned under the root
+   node, under its (level-1) child node at index 233 (0xE9), under its (level-2)
+   child node at index 60 (0x3C).
+   In other words, it shares the same set of inner nodes as the AAAA RRset.
+
 
 The final MERKLE3 ZONEMD SHA384 digest for this zone is:
 
 ~~~
-5F0AD47C76A59B6E 287E221C296EA5C8 99AE5D473E4AE0E3 FF0FCEDF3E2345BE
-7FC9F27CA1307775 4C98BB53B6288B64
+C56E3BFE14F4B50B B9B49E7E504B37C5 B4DFF337B15E223D 30069D8B5C21CEFC
+DF5F6CBD183FE8F5 EB218E5139EC7755
 ~~~
 
 
