@@ -9,6 +9,8 @@ my $dir = undef;
 my $fn = undef;	# zone file name
 my $fh = undef;	# zone file handle
 
+die "usage: $0 < draft.md\n" if -t STDIN;
+
 #
 # stdin is draft.md
 #
