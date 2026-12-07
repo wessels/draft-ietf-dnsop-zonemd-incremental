@@ -540,9 +540,9 @@ example.      86400  IN  SOA     ns1 admin 2018031900 (
               86400  IN  NS      ns1
               86400  IN  NS      ns2
               86400  IN  ZONEMD  2018031900 241 1 (
-                                 e73917cb03b308b0ae9e679efe6c56b4
-                                 5ebaf6576a664c61252a4c30092c5036
-                                 c531c66479a17e2f5a3139a2e9d2018c )
+                                 cddab2bdb154245ae7d4ee45ddd84e2c
+                                 e89bc2056901959917f1420786792ede
+                                 af017de42f91608f3e220ae2d62fc4dd )
 ns1           3600   IN  A       203.0.113.63
 NS2           3600   IN  AAAA    2001:db8::63
 occluded.sub  7200   IN  TXT     "I'm occluded but must be digested"
@@ -563,6 +563,8 @@ non-apex      900    IN  ZONEMD  2018031900 1 1 (
                                  616c6c6f776564206275742069676e6f
                                  7265642e20616c6c6f77656420627574
                                  2069676e6f7265642e20616c6c6f7765 )
+same-level-1  81331  IN  TXT     "level-1 inner node collision"
+same-level-2  35694  IN  TXT     "level-2 inner node collision"
 ```
 
 ## EXAMPLE Zone with multiple digests
