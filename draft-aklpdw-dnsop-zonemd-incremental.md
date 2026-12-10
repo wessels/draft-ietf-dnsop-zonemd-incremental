@@ -792,6 +792,50 @@ root-servers.net.     3600000 IN  ZONEMD  2026111200 241 1 (
     feed3e11efb8d4580a4884ebfa811ad3c8a4f365c8d42036 )
 ```
 
+# Implementation Status
+
+This section records the status of known implementations of the protocol defined by this specification at the time of publication, and is inspired by the concepts described in RFC 7942.
+
+Please note that the listing of any individual implementation here does not imply endorsement by the IETF.
+Furthermore, no effort has been spent to verify the information presented here that was supplied by IETF contributors.
+This is not intended as, and must not be construed to be, a catalog of available implementations or their features.
+Readers are advised to note that other implementations may exist.
+
+## Knot DNS
+
+An open-source authoriatative DNS server developed by CZ.NIC ([@?KNOT-DNS]).
+This implementation is able to perform the following functions:
+
+- Load a zone and generate a ZONEMD record for it.
+- Load a zone and verify its existing ZONEMD record (and its signature?), refusing to serve the zone if verification fails.
+- Incrementally update a zone's ZONEMD record and its signature, based on other zone data updates.
+
+## ldns-zone-digest
+
+An open-source implementation in C, using the ldns library ([@?LDNS-ZONE-DIGEST]).
+This implementation is able to perform the following functions:
+
+-  Read an input zone and output a zone with the ZONEMD placeholder.
+-  Compute the zone digest over a signed zone and update the ZONEMD record.
+-  Recompute DNSSEC signatures over the ZONEMD record.
+-  Verify the zone digest from an input zone.
+
+This implementation does not:
+
+-  Perform DNSSEC validation of the ZONEMD record during verification.
+
+## dnspython
+
+In the merkle3 branch of Jakob Schlyter's fork of dnspython at https://github.com/jschlyter/dnspython/tree/merkle3.
+
+This implementation is able to perform the following functions:
+
+- ?
+
+This implementation does not:
+
+- ?
+
 {numbered="false"}
 
 <reference anchor="Nurgle" target="http://dx.doi.org/10.1109/SP54263.2024.00125">
@@ -809,3 +853,20 @@ root-servers.net.     3600000 IN  ZONEMD  2026111200 241 1 (
       <date year="2024" month="May"></date>
    </front>
 </reference>
+
+<reference anchor="KNOT-DNS" target="https://www.knot-dns.cz/">
+   <front>
+      <title>Knot DNS is a high-performance authoritative-only DNS server</title>
+      <author> <organization>CZ.NIC</organization> </author>
+      <date year="2026" month="December" day="10"/>
+   </front>
+</reference>
+
+<reference anchor="LDNS-ZONE-DIGEST" target="https://github.com/verisign/ldns-zone-digest">
+   <front>
+      <title>Implementation of Message Digests for DNS Zones using the ldns library</title>
+      <author fullname="Duane Wessels"> <organization>Verisign</organization> </author>
+      <date year="2026" month="December" day="10"/>
+   </front>
+</reference>
+
