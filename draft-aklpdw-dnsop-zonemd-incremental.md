@@ -830,7 +830,8 @@ In the merkle3 branch of Jakob Schlyter's fork of dnspython at https://github.co
 
 This implementation is able to perform the following functions:
 
-- ?
+- Calculate the zone digest for a zone.
+- Verify the zone digest from a zone.
 
 This implementation does not:
 
