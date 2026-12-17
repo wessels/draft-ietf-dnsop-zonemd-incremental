@@ -522,7 +522,7 @@ example.      86400   IN  SOA     ns1 admin 2018031900 (
                                   1800 900 604800 86400 )
               86400   IN  NS      ns1
               86400   IN  NS      ns2
-              86400   IN  ZONEMD  2018031900 241 1 (
+              86400   IN  ZONEMD  2018031900 2 1 (
                                   129013a9a9648b1579b790e3d2fcdb79
                                   90fe3d96d5ffa8f9acace4658491f2e2
                                   9d95d1e90ee23605021f842f88e2484d )
@@ -539,7 +539,7 @@ example.      86400  IN  SOA     ns1 admin 2018031900 (
                                  1800 900 604800 86400 )
               86400  IN  NS      ns1
               86400  IN  NS      ns2
-              86400  IN  ZONEMD  2018031900 241 1 (
+              86400  IN  ZONEMD  2018031900 2 1 (
                                  cddab2bdb154245ae7d4ee45ddd84e2c
                                  e89bc2056901959917f1420786792ede
                                  af017de42f91608f3e220ae2d62fc4dd )
@@ -580,11 +580,11 @@ example.      86400  IN  SOA     ns1 admin 2018031900 (
                                  1800 900 604800 86400 )
 example.      86400  IN  NS      ns1.example.
 example.      86400  IN  NS      ns2.example.
-example.      86400  IN  ZONEMD  2018031900 241 1 (
+example.      86400  IN  ZONEMD  2018031900 2 1 (
                                  075e73d1b70b3732198c96a65b0e5213
                                  8bbfbb46427bd2f6c2163c59b5882c04
                                  ff92eb84722eff793191107e57a6ccd5 )
-example.      86400  IN  ZONEMD  2018031900 241 2 (
+example.      86400  IN  ZONEMD  2018031900 2 2 (
                                  08cfa1115c7b948c4163a901270395ea
                                  226a930cd2cbcf2fa9a5e6eb85f37c8a
                                  4e114d884e66f176eab121cb02db7d65
@@ -666,7 +666,7 @@ uri.arpa.       3600    IN      RRSIG   DNSKEY 8 2 3600 (
     gVyKQ+/ARbIqGG3pegdEOvV49wTPWEiyY65P2urqhvnRg5ok/jzwAdMx4X
     Gshiib7Ojq0sRVl2ZIzj4rFgY/qsSO8SEXEhMo2VuSkoJNiofVzYoqpxEe
     GnANkIT7Tx2xJL1BWyJxyc7E8Wr2QSgCcc+rYL6IkHDtJGHy7TaQ== )
-uri.arpa.       3600    IN      ZONEMD  2018100702 241 1 (
+uri.arpa.       3600    IN      ZONEMD  2018100702 2 1 (
     068bbc99506310a0c302f85625f70f7a297fb6642f27c0f9
     e1261fb43ada6b2b1b350d54d4561707fac53a087c514432 )
 uri.arpa.       3600    IN      RRSIG   ZONEMD 8 2 3600 (
@@ -787,7 +787,7 @@ m.root-servers.net.   3600000 IN  AAAA    2001:dc3::35
 m.root-servers.net.   3600000 IN  A       202.12.27.33
 root-servers.net.     3600000 IN  SOA     a.root-servers.net. (
     nstld.verisign-grs.com. 2026111200 14400 7200 1209600 3600000 )
-root-servers.net.     3600000 IN  ZONEMD  2026111200 241 1 (
+root-servers.net.     3600000 IN  ZONEMD  2026111200 2 1 (
     9de8d5020a07d93a192a880f0c9154563f7b16c58d69381c
     feed3e11efb8d4580a4884ebfa811ad3c8a4f365c8d42036 )
 ```

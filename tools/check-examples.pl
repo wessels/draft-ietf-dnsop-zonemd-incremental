@@ -48,8 +48,8 @@ while (<>) {
 		rename($fn, "$dir/$zn.zone") or die "$zn.zone: $!";
 		$fn = "$dir/$zn.zone";
 		#system "cat $fn";
-		print "ldns-zone-digest -v -s 241 $zn $fn\n";
-		system "ldns-zone-digest -v -s 241 $zn $fn";
+		print "ldns-zone-digest -v -s 2 -h 1 $zn $fn\n";
+		system "ldns-zone-digest -v -s 2 -h 1 $zn $fn";
 		print "\n\n";
 		$fn = undef;
 		$dir = undef;
