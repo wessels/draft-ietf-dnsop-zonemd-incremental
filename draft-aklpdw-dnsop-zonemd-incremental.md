@@ -594,8 +594,9 @@ example.      86400  IN  ZONEMD  2018031900 1 240 (
                                  967f27e3003b6886dd6f78fe7cb9f865
                                  fe4687836a6c885657dfd00921514b03 )
 example.      86400  IN  ZONEMD  2018031900 240 1 (
-                                 e1846540e33a9e4189792d18d5d131f6
-                                 05fc283e )
+                                 e7cd3fc7e984fe90588591cc88784922
+                                 3c5cfe9f8b6fd1ae3971fe57f8ebf988
+                                 2fbae23c484f8e3576d0bf9809a23df9 )
 ns1.example.  3600   IN  A       203.0.113.63
 ns2.example.  86400  IN  TXT     "This example has multiple digests"
 NS2.EXAMPLE.  3600   IN  AAAA    2001:db8::63
